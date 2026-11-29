@@ -8,7 +8,6 @@ DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
 DOCS_DIR = BASE_DIR / "docs"
 
-DATA_RAW_DIR = DATA_DIR / "raw"
 DATA_PROCESSED_DIR = DATA_DIR / "processed"
 DATA_GEODADOS_DIR = DATA_DIR / "geodados"
 DB_PATH = DATA_PROCESSED_DIR / "dengue_analytics.db"
@@ -23,5 +22,5 @@ DOENCAS_EXPERIMENTO = ("dengue", "chikungunya")   # zika fica fora (dados insufi
 OUTPUT_EXPERIMENTO = OUTPUT_DIR / "experimento"
 OUTPUT_MODELOS_FINAIS = OUTPUT_DIR / "models" / "final"
 
-for _d in (DATA_RAW_DIR, DATA_PROCESSED_DIR, DATA_GEODADOS_DIR, OUTPUT_DIR):
+for _d in (DATA_PROCESSED_DIR, DATA_GEODADOS_DIR, OUTPUT_DIR):
     _d.mkdir(parents=True, exist_ok=True)

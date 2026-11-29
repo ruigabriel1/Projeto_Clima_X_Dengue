@@ -15,23 +15,19 @@ xgboost>=2.0.0
 joblib>=1.1.0
 
 # Visualização
-seaborn>=0.12.0
 plotly>=5.10.0
-kaleido>=0.2.0
+kaleido>=0.2.0          # exportação de figuras do plotly (interpretability)
 
 # Rede / APIs
 requests>=2.33.0
 tqdm>=4.60.0
+pyreaddbc>=2.0          # leitura dos .dbc do SINAN (sorotipo, v7)
 
 # Web server (dashboard)
 fastapi>=0.95.0
 uvicorn>=0.20.0
 jinja2>=3.1.0
 pydantic>=2.0
-
-# Imagens e Excel
-Pillow>=9.0.0
-openpyxl>=3.0.0
 
 # Testes
 pytest>=7.0

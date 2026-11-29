@@ -7,6 +7,7 @@ flowchart TD
         A2["Open-Meteo / ERA5\nclima diário"]
         A3["NOAA\níndice ONI (ENSO)"]
         A4["IBGE SIDRA\npopulação"]
+        A5["SINAN/DATASUS\nsorotipo por UF × mês (v7)"]
     end
 
     subgraph Bronze["Bronze — ingestão (src/processamento)"]
@@ -22,10 +23,16 @@ flowchart TD
         E1["DLNM (src/analise_efeito)\nefeito do clima com defasagem"]
         F1["build_ml_features()\nlags ≥ h, suscetibilidade, clima parcimonioso"]
         F1 --> X1["XGBoost Poisson (offset pop)\nexperimento v5 + alerta de risco"]
-        X1 --> API["FastAPI /api/predict"]
     end
 
-    A1 & A2 & A3 & A4 --> R1 --> DB --> P1
+    subgraph Servico["Serviço (src/prediction_service + app/)"]
+        X1 --> PR["Preditor v5.1\nrisco, ranking, cenários"]
+        PR --> API["FastAPI + aplicação web"]
+        PR --> SITE["site estático (GitHub Pages)"]
+        PR --> MON["monitoramento mensal\nprevisto × real; sombra v6/v7"]
+    end
+
+    A1 & A2 & A3 & A4 & A5 --> R1 --> DB --> P1
     P1 --> E1
     P1 --> F1
 ```
@@ -43,6 +50,13 @@ flowchart TD
     "consolidados" do holdout 2026);
   - progresso por cidade em `ingestao_progresso` — uma rodada interrompida retoma de onde parou.
 - População: `src/processamento/ingestor_ibge_populacao.py` (SIDRA), interpolada nos anos sem estimativa.
+- **Backfill da v7** (`atualizar-dados --alvo backfill`): casos 2010–2014, clima desde jul/2009 e população;
+  só insere meses inexistentes.
+- **Cópias semanais** do InfoDengue em `ingestao_infodengue_snapshot` (últimas 12 semanas como estavam na data
+  da coleta), para avaliar correção de atraso no futuro.
+- **Sorotipo** (`src/processamento/ingestor_sinan_sorotipo.py`, `python main.py sorotipo`): microdados .dbc do
+  SINAN, com cache fora do OneDrive; tabela `ingestao_sorotipo`.
+- A lista de municípios e seus centróides vêm de `data/geodados/cache_municipios_sul.gpkg` (fora do git).
 
 ## 2. Silver — painel
 
@@ -57,10 +71,20 @@ códigos (6 dígitos). `validate_panel()` checa duplicatas, cobertura, faixas f�
 - **Previsão (produto):** `build_ml_features(panel, doenca, horizonte)` gera apenas features com informação
   até t−h; `get_feature_columns(..., clima, suscetibilidade)` seleciona os grupos do protocolo v5.
   O alerta de risco é calibrado e servido em `/api/predict`.
+- **Comparação exploratória** (`src/ml_pipeline/comparacao_algoritmos.py`): outros algoritmos no mesmo
+  problema, sem efeito sobre a produção (desvio de 2026-11-22 do `PROTOCOLO_V5.md`).
+
+## 4. Serviço
+
+- `src/prediction_service/`: preditor (h ≤ 3 modelo; h > 3 só faixa histórica), cenários de 5 anos,
+  monitoramento (só a primeira emissão conta), rotina mensal (`atualizar-mensal`), artefatos com SHA-256
+  (`empacotar`) e site estático.
+- `app/server.py`: FastAPI com a aplicação web e a API; `Dockerfile` e `deploy/hf_space/` baixam os
+  artefatos da Release.
 
 ---
 
-## 4. Evolução histórica
+## 5. Evolução histórica
 
 - **v1 (CSVs):** SINAN e INMET em arquivos largos, 48 CSVs por faixa de latitude. Abandonada por falhas de
   medição do INMET (-9999) e manutenção manual.
@@ -68,6 +92,8 @@ códigos (6 dígitos). `validate_panel()` checa duplicatas, cobertura, faixas f�
 - **v4 (experimento final):** XGBoost Poisson, expanding window, teste único em 2025
   (`docs/resultados_experimento/`). Mostrou que o clima com 26 variáveis + ENSO piorava a dengue e que o
   modelo de contagem perdia para a persistência em 2025.
-- **v5 (atual):** poda das projeções SSP e do legado, ingestão idempotente, DLNM para o efeito do clima,
-  clima parcimonioso, suscetibilidade e produto de alerta de risco com holdout prospectivo 2026
-  (`docs/PROTOCOLO_V5.md`).
+- **v5 / v5.1 (produção):** poda das projeções SSP e do legado, ingestão idempotente, DLNM para o efeito do
+  clima, clima parcimonioso, suscetibilidade e produto de alerta de risco com holdout prospectivo 2026
+  (`docs/PROTOCOLO_V5.md`). A v5.1 é o mesmo modelo treinado com todos os meses consolidados.
+- **v6 (modo sombra):** persistência + mudança, vizinhos e imunidade de 4–5 anos (`docs/PROTOCOLO_V6.md`).
+- **v7 (pré-registrada):** histórico desde 2010, Rt e modelo do total por UF (`docs/PROTOCOLO_V7.md`).

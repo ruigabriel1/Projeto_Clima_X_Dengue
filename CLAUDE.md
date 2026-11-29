@@ -36,13 +36,15 @@ docker build -t prodigia . && docker run -p 8000:8000 prodigia   # serviço empa
 .venv/Scripts/python.exe main.py serve                   # dashboard + API em http://localhost:8000 (/docs)
 .venv/Scripts/python.exe main.py train / export-dashboard        # modelo e JSON do dashboard
 .venv/Scripts/python.exe main.py experimento / analise / teste-final   # v4 (reprodutibilidade; 2025 já usado)
+.venv/Scripts/python.exe -m src.ml_pipeline.comparacao_algoritmos      # comparação exploratória (UC de IA; não muda produção)
 ```
 
 ## Arquitetura
 
 ```
-data/processed/dengue_analytics.db   SQLite (gitignored). Tabelas ingestao_{saude,clima,enso,populacao},
+data/processed/dengue_analytics.db   SQLite (gitignored). Tabelas ingestao_{saude,clima,enso,populacao,sorotipo},
                                      índice UNIQUE (CODIGO_MUNICIPIO, ANO, MES), ingestao_progresso.
+data/geodados/cache_municipios_sul.gpkg   malha com centróides (gitignored; nenhum código regenera: copiar num clone novo)
                                      Texto em UTF-8 (o console cp1252 mostra acentos como "�": não é corrupção).
 src/processamento/   ingestor_api_sul (fetchers), atualizacao_incremental (upsert idempotente, backfill só-inserção,
                      cópias semanais em ingestao_infodengue_snapshot), ingestor_ibge_populacao, ingestor_sinan_sorotipo
@@ -58,6 +60,7 @@ src/ml_pipeline/
   nivel_regional.py       v7 (N): GLM quasi-Poisson do total por UF + reconciliação com as cidades
   alerta_risco.py         benchmark InfoDengue/persistência + modelos de produção de risco
   teste_prospectivo.py    teste único 2026 com trava
+  comparacao_algoritmos.py   exploratório: linear/CART/MLP/persistência × XGBoost, K-Means sazonal (docs/resultados_comparacao/)
   experimento_horizontes / analise_experimento / teste_final / metricas / modelo_final   (v4)
   ml_orchestrator.py, export_dashboard.py, interpretability.py, baselines.py   (dashboard)
 src/prediction_service/  predictor (risco; prever_mes: h≤3 modelo, h>3 faixa histórica; prever_lote = ranking),
@@ -67,6 +70,9 @@ app/server.py            FastAPI: aplicação (5 abas, app/static/js/app.js) + /
                          /api/confiabilidade, /api/historico, /api/municipios, POST /api/predict, /api/modelo/info
 Dockerfile, deploy/hf_space/   imagem do serviço e Space do Hugging Face (baixam artefatos da Release modelo-v5.1)
 tests/                   pytest, só dados sintéticos
+output/                  saídas regeneráveis (gitignored); output/_legado_v2_v4/ guarda sobras das versões antigas,
+                         output/registro_inpi/ o pacote do registro de software (não apagar)
+docs/divulgacao/, docs/artigo/, docs/GUIA_DO_PROJETO.md   materiais locais do usuário, fora do git
 ```
 
 ## Grafo do código (graphify): consulte antes de abrir arquivos

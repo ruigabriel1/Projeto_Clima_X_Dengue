@@ -42,9 +42,9 @@
     "semantic_hash": ""
   },
   "src/config.py": {
-    "mtime": 1793810583.550711,
-    "seen": 1793819820.3750954,
-    "ast_hash": "697d0c5c29432f4c23bf69d9265dccb8",
+    "mtime": 1795915654.4966903,
+    "seen": 1795915767.721256,
+    "ast_hash": "aaf7936cb52d753ee366fa09af776b8b",
     "semantic_hash": ""
   },
   "src/ml_pipeline/__init__.py": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/processamento/ingestor_api_sul.py": {
-    "mtime": 1794016780.0234072,
-    "seen": 1794016982.6220834,
-    "ast_hash": "15cf16d9e5d3ecb302091cd559680174",
+    "mtime": 1795915614.1829722,
+    "seen": 1795915767.721256,
+    "ast_hash": "461684168122f49650a6d22c74263c1b",
     "semantic_hash": ""
   },
   "src/processamento/ingestor_ibge_populacao.py": {
@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "docs/ARQUITETURA_DE_DADOS.md": {
-    "mtime": 1793810533.9235194,
-    "seen": 1793819820.3750954,
-    "ast_hash": "16a01144af53c32368be0b41c75cb36f",
+    "mtime": 1795915687.6306734,
+    "seen": 1795915767.721256,
+    "ast_hash": "ef8b0f4eea9ff0ed7d679d631dbf65a7",
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1794150188.8580587,
-    "seen": 1794150415.0509546,
-    "ast_hash": "67d4abc265b825beeb2a546df6ccad8a",
+    "mtime": 1795915589.630184,
+    "seen": 1795915767.721256,
+    "ast_hash": "4743c341906d1633085a331733df6f70",
     "semantic_hash": ""
   },
   "src/ml_pipeline/baselines.py": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1794017893.0732,
-    "seen": 1794017904.2333412,
-    "ast_hash": "fbcd73b6e145c5a33a4d6da3a8a92c59",
+    "mtime": 1795915705.7573388,
+    "seen": 1795915767.721256,
+    "ast_hash": "8a50d39c2331545d897e0edfa1437dde",
     "semantic_hash": ""
   },
   "docs/PLANO_EXPERIMENTO_FINAL.md": {
@@ -447,6 +447,12 @@
     "mtime": 1795384307.6337752,
     "seen": 1795607232.5665376,
     "ast_hash": "cb04716c261cb0b7327b3c58028f9619",
+    "semantic_hash": ""
+  },
+  "src/processamento/__init__.py": {
+    "mtime": 1795915655.8763387,
+    "seen": 1795915767.721256,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   }
 }

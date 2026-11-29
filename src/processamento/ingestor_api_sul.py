@@ -5,7 +5,7 @@ import requests
 import argparse
 import logging
 from tqdm import tqdm
-from src.config import DATA_PROCESSED_DIR
+from src.config import DATA_GEODADOS_DIR, DATA_PROCESSED_DIR, DB_PATH
 import time
 from datetime import datetime, timedelta
 
@@ -19,8 +19,6 @@ TRIMESTRE_PARA_MESES = {
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
-
-DB_PATH = DATA_PROCESSED_DIR / "dengue_analytics.db"
 
 def get_ibge_7(code):
     s = str(code)
@@ -314,7 +312,7 @@ def main():
     logger.info(f"Os dados serão salvos na tabela '{tabela_alvo}' do banco {DB_PATH.name}")
 
     import geopandas as gpd
-    gdf_municipios = gpd.read_file("data/geodados/cache_municipios_sul.gpkg")
+    gdf_municipios = gpd.read_file(DATA_GEODADOS_DIR / "cache_municipios_sul.gpkg")
     gdf_municipios['code_muni'] = gdf_municipios['code_muni'].astype(int)
     gdf_municipios['code_muni_7'] = gdf_municipios['code_muni'].apply(get_ibge_7)
     gdf_municipios['latitude'] = gdf_municipios.geometry.centroid.y

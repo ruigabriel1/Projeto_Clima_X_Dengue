@@ -35,16 +35,11 @@ output/
 data/processed/
 
 # ==============================================================================
-# Caches geoespaciais gerados automaticamente pelo GeoPandas / geobr
+# Malha municipal em cache (GeoPackage, ~28 MB). O robô de ingestão lê
+# data/geodados/cache_municipios_sul.gpkg; nenhum código a regenera (ver data/README.md)
 # ==============================================================================
 data/geodados/cache_*.gpkg
 data/geodados/cache_*.json
-
-# ==============================================================================
-# Arquivos de validação gerados em runtime
-# ==============================================================================
-validacao_*.json
-validacao_integridade_resultados.json
 
 # ==============================================================================
 # Sistema Operacional
@@ -94,39 +89,8 @@ $RECYCLE.BIN/
 # ==============================================================================
 # Publicação seletiva (privacidade e tamanho)
 # ==============================================================================
-# Dados primários privados
-data/raw/*.csv
-
-# Manter somente este asset em data/raw
-!data/raw/R_transparent.png
-
-# Não versionar arquivos Office completos
+# Não versionar arquivos Office completos (documentos do usuário ficam em docs/artigo/)
 *.docx
-
-# Saídas: permitir apenas relatórios finais (txt/json/pdf)
-output/*
-!output/analise_estatistica/
-!output/relatorios_latitude/
-!output/projecoes_regionais/
-
-output/analise_estatistica/*
-output/relatorios_latitude/*
-output/projecoes_regionais/*
-
-!output/analise_estatistica/*.txt
-!output/analise_estatistica/*.json
-!output/analise_estatistica/*.pdf
-
-!output/relatorios_latitude/*.pdf
-
-!output/projecoes_regionais/*.txt
-!output/projecoes_regionais/*.json
-!output/projecoes_regionais/*.pdf
-
-# Bloquear CSVs pesados e faixa de latitude
-output/csvs_latitude/
-output/csvs_latitude/**
-output/**/*.csv
 
 # graphify: cache e backups datados são locais e regeneráveis
 graphify-out/cache/
