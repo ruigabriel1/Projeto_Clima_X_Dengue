@@ -11086,7 +11086,7 @@
       "node_kind": "heading",
       "norm_label": "arquitetura",
       "source_file": "README.md",
-      "source_location": "L216"
+      "source_location": "L218"
     },
     {
       "id": "readme_cinco_algoritmos_no_mesmo_problema",
@@ -11110,7 +11110,7 @@
       "node_kind": "heading",
       "norm_label": "como a ia foi usada, e onde ela foi barrada",
       "source_file": "README.md",
-      "source_location": "L204"
+      "source_location": "L206"
     },
     {
       "id": "readme_depois_de_2026_o_diagn\u00f3stico_a_v6_e_a_v7",
@@ -11182,7 +11182,7 @@
       "node_kind": "heading",
       "norm_label": "estrutura",
       "source_file": "README.md",
-      "source_location": "L254"
+      "source_location": "L265"
     },
     {
       "id": "readme_licen\u00e7a",
@@ -11194,7 +11194,7 @@
       "node_kind": "heading",
       "norm_label": "licenca",
       "source_file": "README.md",
-      "source_location": "L290"
+      "source_location": "L303"
     },
     {
       "id": "readme_limita\u00e7\u00f5es",
@@ -11206,7 +11206,7 @@
       "node_kind": "heading",
       "norm_label": "limitacoes",
       "source_file": "README.md",
-      "source_location": "L282"
+      "source_location": "L295"
     },
     {
       "id": "readme_o_efeito_do_clima",
@@ -11266,7 +11266,7 @@
       "node_kind": "heading",
       "norm_label": "proximos passos",
       "source_file": "README.md",
-      "source_location": "L267"
+      "source_location": "L280"
     },
     {
       "id": "readme_rodando",
@@ -11278,7 +11278,7 @@
       "node_kind": "heading",
       "norm_label": "rodando",
       "source_file": "README.md",
-      "source_location": "L230"
+      "source_location": "L235"
     },
     {
       "id": "docs_plano_experimento_final",
@@ -29184,7 +29184,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L204",
+      "source_location": "L206",
       "weight": 1.0
     },
     {
@@ -29195,7 +29195,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L216",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -29206,7 +29206,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L230",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -29217,7 +29217,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L254",
+      "source_location": "L265",
       "weight": 1.0
     },
     {
@@ -29228,7 +29228,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L267",
+      "source_location": "L280",
       "weight": 1.0
     },
     {
@@ -29239,7 +29239,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L282",
+      "source_location": "L295",
       "weight": 1.0
     },
     {
@@ -29250,7 +29250,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L290",
+      "source_location": "L303",
       "weight": 1.0
     },
     {
@@ -36613,6 +36613,17 @@
       "weight": 1.0
     },
     {
+      "source": "readme",
+      "target": "docs_arquitetura_de_dados",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L233",
+      "weight": 1.0
+    },
+    {
       "source": "app_static_js_app",
       "target": "app_static_js_app_iniciar",
       "relation": "indirect_call",
@@ -37470,5 +37481,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8041244d802e8b9d1dd5ba00ce2e58910088c98f"
+  "built_at_commit": "261203ff1e79b594b510e2cf475e599618dd6c55"
 }

@@ -199,7 +199,9 @@ Cobertura: Região Sul (fora dela → 404). Zika recebe uma explicação em vez 
 | **Monitoramento** | Toda previsão mensal é registrada **antes** de o mês acontecer e comparada com o real quando os dados consolidam; só a primeira emissão conta. Versões candidatas (v6, v7) emitem em modo sombra |
 | **Versões dos dados** | O InfoDengue recalcula o histórico; a cada coleta, as últimas 12 semanas são guardadas como estavam naquela data, para avaliar correções de atraso (nowcast) no futuro |
 | **Empacotamento** | Docker com dependências fixas; modelos e snapshot do banco publicados como Release e conferidos por SHA-256 na inicialização |
-| **Testes** | 110 testes com dados sintéticos: idempotência da carga, ausência de vazamento, travas de holdout, API, cenários, artefatos |
+| **Testes** | 110 testes com dados sintéticos: idempotência da carga, ausência de vazamento, travas de holdout, API, cenários, artefatos; rodam no GitHub Actions a cada push |
+
+Fontes, tabelas e cobertura em [`data/README.md`](data/README.md).
 
 ## Como a IA foi usada, e onde ela foi barrada
 
@@ -217,15 +219,18 @@ O que tornou isso confiável foram as regras em volta dele:
 
 ```mermaid
 flowchart LR
-    A[InfoDengue · Open-Meteo · NOAA · IBGE] -->|upsert idempotente| B[(SQLite)]
+    A[InfoDengue · Open-Meteo · NOAA · IBGE · SINAN] -->|upsert idempotente| B[(SQLite)]
     B --> C[Painel 1.190 municípios × mês]
     C --> D[DLNM<br/>efeito do clima]
     C --> E[Features sem vazamento<br/>lags ≥ horizonte]
     E --> F[XGBoost Poisson<br/>offset populacional]
     F --> G[Calibração isotônica<br/>risco relativo]
-    G --> H[FastAPI + aplicação web]
+    G --> H[Prodigia<br/>FastAPI + aplicação web]
+    G --> S[Site estático<br/>GitHub Pages]
     H --> I[Monitoramento<br/>previsto × real]
 ```
+
+Detalhes de cada camada em [`docs/ARQUITETURA_DE_DADOS.md`](docs/ARQUITETURA_DE_DADOS.md).
 
 ## Rodando
 
@@ -238,30 +243,38 @@ docker run -p 8000:8000 prodigia          # http://localhost:8000  ·  API em /d
 
 **Com Python** (pipeline completo):
 
+Antes da primeira ingestão, copie a malha municipal (`data/geodados/`) de uma instalação existente: ela
+fica fora do git e o robô usa os centróides dela para buscar o clima ([detalhes](data/README.md)).
+
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 
 python main.py atualizar-dados          # baixa/atualiza os dados públicos
+python main.py atualizar-dados --alvo backfill   # v7: casos 2010–2014 e clima desde jul/2009 (só insere)
+python main.py sorotipo                 # v7: sorotipo por estado e mês (SINAN)
 python main.py dlnm                     # efeito do clima
 python main.py experimento-v5           # clima × imunidade acumulada
 python main.py modelo-risco --producao  # modelos de produção v5.1 (todos os meses consolidados)
 python main.py atualizar-mensal         # rotina mensal: dados novos + monitoramento + previsões
 python main.py serve                    # aplicação + API em http://localhost:8000
 python main.py empacotar                # zip de modelos + banco para a Release
+python -m src.ml_pipeline.comparacao_algoritmos   # comparação exploratória de algoritmos
 python -m pytest -q                     # 110 testes, só com dados sintéticos
 ```
 
 ## Estrutura
 
 ```
-src/processamento/       ingestão das APIs públicas
+src/processamento/       ingestão das fontes públicas (InfoDengue, Open-Meteo, NOAA, IBGE, SINAN)
 src/analise_efeito/      DLNM
-src/ml_pipeline/         features, experimentos, alerta de risco, testes únicos
-src/prediction_service/  preditor, cenários, monitoramento, rotina mensal, artefatos
-app/                     FastAPI + aplicação web
+src/ml_pipeline/         features, experimentos v4–v7, alerta de risco, testes únicos, comparação de algoritmos
+src/prediction_service/  preditor, cenários, monitoramento, rotina mensal, artefatos, site estático
+app/                     FastAPI + aplicação web do Prodigia
+data/                    banco SQLite e malha municipal (fora do git; ver data/README.md)
 deploy/hf_space/         Dockerfile e cartão do Hugging Face Space
-docs/                    protocolo, arquitetura, resultados versionados
-tests/                   pytest
+docs/                    protocolos, arquitetura de dados, resultados versionados (resultados_*)
+tests/                   pytest, só dados sintéticos
+.github/workflows/       testes a cada push e publicação do site estático
 ```
 
 ## Próximos passos

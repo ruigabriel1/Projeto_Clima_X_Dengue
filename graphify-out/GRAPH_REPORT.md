@@ -1,16 +1,16 @@
-# Graph Report - Projeto_Clima_X_Dengue  (2026-11-28)
+# Graph Report - Projeto_Clima_X_Dengue  (2026-11-30)
 
 ## Corpus Check
-- 71 files · ~66,608 words
+- 71 files · ~66,738 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 999 nodes · 2224 edges · 58 communities (46 shown, 7 thin omitted)
+- 999 nodes · 2225 edges · 58 communities (46 shown, 7 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 74 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8041244d`
+- Built from commit: `261203ff`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -284,7 +284,7 @@ Nodes (3): painel_grade(), fixture, 12 cidades numa grade de coordenadas × 4 an
 
 ## Knowledge Gaps
 - **93 isolated node(s):** `MESES_LONGO`, `ICONE`, `NIVEIS`, `ORDEM_NIVEL`, `COR` (+88 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 388 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 387 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
