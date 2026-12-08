@@ -1,0 +1,16 @@
+{
+  "passa": false,
+  "frac_janelas_ok": 0.549,
+  "por_uf": {
+    "PR": 0.762,
+    "SC": 0.469,
+    "RS": 0.415
+  },
+  "casos_sorotipados_2015_2025": 69408,
+  "min_casos": 10,
+  "frac_janelas": 0.7,
+  "anos": [
+    2015,
+    2025
+  ]
+}

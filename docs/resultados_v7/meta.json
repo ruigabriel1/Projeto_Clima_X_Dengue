@@ -1,0 +1,1380 @@
+{
+  "executado_em": "2026-12-07 20:13:34",
+  "git_commit": "45cd786",
+  "protocolo_commit": "39a8d3e7ca8ed85e3a458d885e6549b800f6a43a",
+  "duracao_min": 6.7,
+  "anos": {
+    "2015": [
+      2015,
+      2026
+    ],
+    "2010": [
+      2009,
+      2026
+    ]
+  },
+  "base": {
+    "dengue": {
+      "clima": "parcimonioso",
+      "suscetibilidade": true,
+      "offset": "persistencia"
+    },
+    "chikungunya": {
+      "clima": "nenhum",
+      "suscetibilidade": true,
+      "offset": "pop"
+    }
+  },
+  "xgb_params": {
+    "objective": "count:poisson",
+    "n_estimators": 200,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "reg_alpha": 0.1,
+    "reg_lambda": 5,
+    "random_state": 42,
+    "eval_metric": "poisson-nloglik",
+    "tree_method": "hist",
+    "n_jobs": -1
+  },
+  "portao_sorotipo": {
+    "passa": false,
+    "frac_janelas_ok": 0.549,
+    "por_uf": {
+      "PR": 0.762,
+      "SC": 0.469,
+      "RS": 0.415
+    },
+    "casos_sorotipados_2015_2025": 69408,
+    "min_casos": 10,
+    "frac_janelas": 0.7,
+    "anos": [
+      2015,
+      2025
+    ]
+  },
+  "features": {
+    "dengue_h1": {
+      "F": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag1",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag1",
+        "chik_lag1",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag1",
+        "temp_lag1",
+        "temp_lag2",
+        "temp_lag3",
+        "prec_lag1",
+        "prec_lag2",
+        "prec_lag3",
+        "dengue_susc_acum12_lag1",
+        "dengue_susc_acum24_lag1",
+        "dengue_susc_acum36_lag1",
+        "dengue_susc_meses_desde_surto_lag1",
+        "abs_latitude"
+      ],
+      "F_R": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag1",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag1",
+        "chik_lag1",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag1",
+        "temp_lag1",
+        "temp_lag2",
+        "temp_lag3",
+        "prec_lag1",
+        "prec_lag2",
+        "prec_lag3",
+        "dengue_susc_acum12_lag1",
+        "dengue_susc_acum24_lag1",
+        "dengue_susc_acum36_lag1",
+        "dengue_susc_meses_desde_surto_lag1",
+        "dengue_rt_medio_lag1",
+        "dengue_rt_ult_lag1",
+        "dengue_prt1_lag1",
+        "dengue_rt_uf_lag1",
+        "abs_latitude"
+      ],
+      "F_H": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag1",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag1",
+        "chik_lag1",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag1",
+        "temp_lag1",
+        "temp_lag2",
+        "temp_lag3",
+        "prec_lag1",
+        "prec_lag2",
+        "prec_lag3",
+        "dengue_susc_acum12_lag1",
+        "dengue_susc_acum24_lag1",
+        "dengue_susc_acum36_lag1",
+        "dengue_susc_meses_desde_surto_lag1",
+        "abs_latitude"
+      ],
+      "F_HR": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag1",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag1",
+        "chik_lag1",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag1",
+        "temp_lag1",
+        "temp_lag2",
+        "temp_lag3",
+        "prec_lag1",
+        "prec_lag2",
+        "prec_lag3",
+        "dengue_susc_acum12_lag1",
+        "dengue_susc_acum24_lag1",
+        "dengue_susc_acum36_lag1",
+        "dengue_susc_meses_desde_surto_lag1",
+        "dengue_rt_medio_lag1",
+        "dengue_rt_ult_lag1",
+        "dengue_prt1_lag1",
+        "dengue_rt_uf_lag1",
+        "abs_latitude"
+      ]
+    },
+    "dengue_h2": {
+      "F": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag2",
+        "chik_lag2",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag2",
+        "temp_lag2",
+        "temp_lag3",
+        "temp_lag4",
+        "prec_lag2",
+        "prec_lag3",
+        "prec_lag4",
+        "dengue_susc_acum12_lag2",
+        "dengue_susc_acum24_lag2",
+        "dengue_susc_acum36_lag2",
+        "dengue_susc_meses_desde_surto_lag2",
+        "abs_latitude"
+      ],
+      "F_R": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag2",
+        "chik_lag2",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag2",
+        "temp_lag2",
+        "temp_lag3",
+        "temp_lag4",
+        "prec_lag2",
+        "prec_lag3",
+        "prec_lag4",
+        "dengue_susc_acum12_lag2",
+        "dengue_susc_acum24_lag2",
+        "dengue_susc_acum36_lag2",
+        "dengue_susc_meses_desde_surto_lag2",
+        "dengue_rt_medio_lag2",
+        "dengue_rt_ult_lag2",
+        "dengue_prt1_lag2",
+        "dengue_rt_uf_lag2",
+        "abs_latitude"
+      ],
+      "F_H": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag2",
+        "chik_lag2",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag2",
+        "temp_lag2",
+        "temp_lag3",
+        "temp_lag4",
+        "prec_lag2",
+        "prec_lag3",
+        "prec_lag4",
+        "dengue_susc_acum12_lag2",
+        "dengue_susc_acum24_lag2",
+        "dengue_susc_acum36_lag2",
+        "dengue_susc_meses_desde_surto_lag2",
+        "abs_latitude"
+      ],
+      "F_HR": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag2",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag2",
+        "chik_lag2",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag2",
+        "temp_lag2",
+        "temp_lag3",
+        "temp_lag4",
+        "prec_lag2",
+        "prec_lag3",
+        "prec_lag4",
+        "dengue_susc_acum12_lag2",
+        "dengue_susc_acum24_lag2",
+        "dengue_susc_acum36_lag2",
+        "dengue_susc_meses_desde_surto_lag2",
+        "dengue_rt_medio_lag2",
+        "dengue_rt_ult_lag2",
+        "dengue_prt1_lag2",
+        "dengue_rt_uf_lag2",
+        "abs_latitude"
+      ]
+    },
+    "dengue_h3": {
+      "F": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag5",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag3",
+        "chik_lag3",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag3",
+        "temp_lag3",
+        "temp_lag4",
+        "temp_lag5",
+        "prec_lag3",
+        "prec_lag4",
+        "prec_lag5",
+        "dengue_susc_acum12_lag3",
+        "dengue_susc_acum24_lag3",
+        "dengue_susc_acum36_lag3",
+        "dengue_susc_meses_desde_surto_lag3",
+        "abs_latitude"
+      ],
+      "F_R": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag5",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag3",
+        "chik_lag3",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag3",
+        "temp_lag3",
+        "temp_lag4",
+        "temp_lag5",
+        "prec_lag3",
+        "prec_lag4",
+        "prec_lag5",
+        "dengue_susc_acum12_lag3",
+        "dengue_susc_acum24_lag3",
+        "dengue_susc_acum36_lag3",
+        "dengue_susc_meses_desde_surto_lag3",
+        "dengue_rt_medio_lag3",
+        "dengue_rt_ult_lag3",
+        "dengue_prt1_lag3",
+        "dengue_rt_uf_lag3",
+        "abs_latitude"
+      ],
+      "F_H": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag5",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag3",
+        "chik_lag3",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag3",
+        "temp_lag3",
+        "temp_lag4",
+        "temp_lag5",
+        "prec_lag3",
+        "prec_lag4",
+        "prec_lag5",
+        "dengue_susc_acum12_lag3",
+        "dengue_susc_acum24_lag3",
+        "dengue_susc_acum36_lag3",
+        "dengue_susc_meses_desde_surto_lag3",
+        "abs_latitude"
+      ],
+      "F_HR": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag3",
+        "dengue_lag4",
+        "dengue_lag5",
+        "dengue_lag12",
+        "dengue_rolling_3",
+        "dengue_rolling_12",
+        "dengue_incid_lag3",
+        "chik_lag3",
+        "chik_rolling_3",
+        "dengue_incid_faixa_lag3",
+        "temp_lag3",
+        "temp_lag4",
+        "temp_lag5",
+        "prec_lag3",
+        "prec_lag4",
+        "prec_lag5",
+        "dengue_susc_acum12_lag3",
+        "dengue_susc_acum24_lag3",
+        "dengue_susc_acum36_lag3",
+        "dengue_susc_meses_desde_surto_lag3",
+        "dengue_rt_medio_lag3",
+        "dengue_rt_ult_lag3",
+        "dengue_prt1_lag3",
+        "dengue_rt_uf_lag3",
+        "abs_latitude"
+      ]
+    },
+    "chikungunya_h1": {
+      "F": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag1",
+        "dengue_rolling_3",
+        "chik_lag1",
+        "chik_lag2",
+        "chik_lag3",
+        "chik_lag12",
+        "chik_rolling_3",
+        "chik_rolling_12",
+        "chik_incid_lag1",
+        "chik_incid_faixa_lag1",
+        "chik_susc_acum12_lag1",
+        "chik_susc_acum24_lag1",
+        "chik_susc_acum36_lag1",
+        "chik_susc_meses_desde_surto_lag1",
+        "abs_latitude"
+      ],
+      "F_R": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag1",
+        "dengue_rolling_3",
+        "chik_lag1",
+        "chik_lag2",
+        "chik_lag3",
+        "chik_lag12",
+        "chik_rolling_3",
+        "chik_rolling_12",
+        "chik_incid_lag1",
+        "chik_incid_faixa_lag1",
+        "chik_susc_acum12_lag1",
+        "chik_susc_acum24_lag1",
+        "chik_susc_acum36_lag1",
+        "chik_susc_meses_desde_surto_lag1",
+        "chik_rt_medio_lag1",
+        "chik_rt_ult_lag1",
+        "chik_prt1_lag1",
+        "chik_rt_uf_lag1",
+        "abs_latitude"
+      ]
+    },
+    "chikungunya_h2": {
+      "F": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag2",
+        "dengue_rolling_3",
+        "chik_lag2",
+        "chik_lag3",
+        "chik_lag4",
+        "chik_lag12",
+        "chik_rolling_3",
+        "chik_rolling_12",
+        "chik_incid_lag2",
+        "chik_incid_faixa_lag2",
+        "chik_susc_acum12_lag2",
+        "chik_susc_acum24_lag2",
+        "chik_susc_acum36_lag2",
+        "chik_susc_meses_desde_surto_lag2",
+        "abs_latitude"
+      ],
+      "F_R": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag2",
+        "dengue_rolling_3",
+        "chik_lag2",
+        "chik_lag3",
+        "chik_lag4",
+        "chik_lag12",
+        "chik_rolling_3",
+        "chik_rolling_12",
+        "chik_incid_lag2",
+        "chik_incid_faixa_lag2",
+        "chik_susc_acum12_lag2",
+        "chik_susc_acum24_lag2",
+        "chik_susc_acum36_lag2",
+        "chik_susc_meses_desde_surto_lag2",
+        "chik_rt_medio_lag2",
+        "chik_rt_ult_lag2",
+        "chik_prt1_lag2",
+        "chik_rt_uf_lag2",
+        "abs_latitude"
+      ]
+    },
+    "chikungunya_h3": {
+      "F": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag3",
+        "dengue_rolling_3",
+        "chik_lag3",
+        "chik_lag4",
+        "chik_lag5",
+        "chik_lag12",
+        "chik_rolling_3",
+        "chik_rolling_12",
+        "chik_incid_lag3",
+        "chik_incid_faixa_lag3",
+        "chik_susc_acum12_lag3",
+        "chik_susc_acum24_lag3",
+        "chik_susc_acum36_lag3",
+        "chik_susc_meses_desde_surto_lag3",
+        "abs_latitude"
+      ],
+      "F_R": [
+        "longitude",
+        "log_pop",
+        "month_sin",
+        "month_cos",
+        "is_outbreak_season",
+        "dengue_lag3",
+        "dengue_rolling_3",
+        "chik_lag3",
+        "chik_lag4",
+        "chik_lag5",
+        "chik_lag12",
+        "chik_rolling_3",
+        "chik_rolling_12",
+        "chik_incid_lag3",
+        "chik_incid_faixa_lag3",
+        "chik_susc_acum12_lag3",
+        "chik_susc_acum24_lag3",
+        "chik_susc_acum36_lag3",
+        "chik_susc_meses_desde_surto_lag3",
+        "chik_rt_medio_lag3",
+        "chik_rt_ult_lag3",
+        "chik_prt1_lag3",
+        "chik_rt_uf_lag3",
+        "abs_latitude"
+      ]
+    }
+  },
+  "glm": {
+    "dengue_h1": {
+      "N_2018": {
+        "n": 216,
+        "coef": {
+          "a_PR": -2.7054,
+          "a_SC": -3.177,
+          "a_RS": -3.8398,
+          "s1": 0.281,
+          "c1": 0.4924,
+          "s2": 0.0247,
+          "c2": -0.2338,
+          "x_logT": 0.7847,
+          "x_rt": 0.2828,
+          "x_acum24": -0.3801
+        },
+        "escala": 340.09
+      },
+      "N_2019": {
+        "n": 252,
+        "coef": {
+          "a_PR": -3.2433,
+          "a_SC": -3.5272,
+          "a_RS": -4.1522,
+          "s1": 0.2212,
+          "c1": 0.4833,
+          "s2": 0.0274,
+          "c2": -0.2252,
+          "x_logT": 0.8267,
+          "x_rt": 0.3318,
+          "x_acum24": -0.3124
+        },
+        "escala": 339.32
+      },
+      "N_2020": {
+        "n": 288,
+        "coef": {
+          "a_PR": -3.3486,
+          "a_SC": -3.6265,
+          "a_RS": -4.2307,
+          "s1": 0.2195,
+          "c1": 0.458,
+          "s2": -0.0242,
+          "c2": -0.1788,
+          "x_logT": 0.8375,
+          "x_rt": 0.3874,
+          "x_acum24": -0.345
+        },
+        "escala": 349.93
+      },
+      "N_2021": {
+        "n": 324,
+        "coef": {
+          "a_PR": -4.0573,
+          "a_SC": -3.9236,
+          "a_RS": -4.5529,
+          "s1": 0.1528,
+          "c1": 0.5178,
+          "s2": 0.0457,
+          "c2": -0.1134,
+          "x_logT": 0.9081,
+          "x_rt": 0.3715,
+          "x_acum24": -0.187
+        },
+        "escala": 443.65
+      },
+      "N_2022": {
+        "n": 360,
+        "coef": {
+          "a_PR": -3.7954,
+          "a_SC": -3.5673,
+          "a_RS": -4.2424,
+          "s1": 0.2256,
+          "c1": 0.4606,
+          "s2": 0.0212,
+          "c2": -0.1146,
+          "x_logT": 0.8559,
+          "x_rt": 0.429,
+          "x_acum24": -0.1072
+        },
+        "escala": 506.58
+      },
+      "N_2023": {
+        "n": 396,
+        "coef": {
+          "a_PR": -3.5396,
+          "a_SC": -3.2321,
+          "a_RS": -4.0287,
+          "s1": 0.296,
+          "c1": 0.3566,
+          "s2": -0.0008,
+          "c2": -0.1544,
+          "x_logT": 0.8006,
+          "x_rt": 0.5524,
+          "x_acum24": -0.0478
+        },
+        "escala": 888.98
+      },
+      "N_2024": {
+        "n": 432,
+        "coef": {
+          "a_PR": -3.5647,
+          "a_SC": -3.0821,
+          "a_RS": -3.8102,
+          "s1": 0.384,
+          "c1": 0.3615,
+          "s2": -0.0238,
+          "c2": -0.2106,
+          "x_logT": 0.7777,
+          "x_rt": 0.5556,
+          "x_acum24": 0.0571
+        },
+        "escala": 1023.89
+      },
+      "N_2025": {
+        "n": 468,
+        "coef": {
+          "a_PR": -3.7834,
+          "a_SC": -3.3398,
+          "a_RS": -3.7967,
+          "s1": 0.4087,
+          "c1": 0.4044,
+          "s2": 0.0054,
+          "c2": -0.2018,
+          "x_logT": 0.8137,
+          "x_rt": 0.5075,
+          "x_acum24": 0.0342
+        },
+        "escala": 1094.69
+      },
+      "N_2026": {
+        "n": 504,
+        "coef": {
+          "a_PR": -3.9804,
+          "a_SC": -3.5416,
+          "a_RS": -3.9735,
+          "s1": 0.3437,
+          "c1": 0.3897,
+          "s2": 0.0051,
+          "c2": -0.2319,
+          "x_logT": 0.8427,
+          "x_rt": 0.5033,
+          "x_acum24": 0.0155
+        },
+        "escala": 1190.87
+      }
+    },
+    "dengue_h2": {
+      "N_2018": {
+        "n": 213,
+        "coef": {
+          "a_PR": -0.5598,
+          "a_SC": -1.9627,
+          "a_RS": -2.7863,
+          "s1": 0.6661,
+          "c1": 0.6314,
+          "s2": -0.0323,
+          "c2": -0.2172,
+          "x_logT": 0.508,
+          "x_rt": 0.7088,
+          "x_acum24": -0.6273
+        },
+        "escala": 668.8
+      },
+      "N_2019": {
+        "n": 249,
+        "coef": {
+          "a_PR": -1.371,
+          "a_SC": -2.4843,
+          "a_RS": -3.2689,
+          "s1": 0.5903,
+          "c1": 0.6498,
+          "s2": -0.0223,
+          "c2": -0.2271,
+          "x_logT": 0.5717,
+          "x_rt": 0.7793,
+          "x_acum24": -0.5328
+        },
+        "escala": 734.84
+      },
+      "N_2020": {
+        "n": 285,
+        "coef": {
+          "a_PR": -1.3501,
+          "a_SC": -2.4584,
+          "a_RS": -3.2159,
+          "s1": 0.5757,
+          "c1": 0.5887,
+          "s2": -0.1321,
+          "c2": -0.1687,
+          "x_logT": 0.5641,
+          "x_rt": 0.832,
+          "x_acum24": -0.5326
+        },
+        "escala": 785.92
+      },
+      "N_2021": {
+        "n": 321,
+        "coef": {
+          "a_PR": -3.1123,
+          "a_SC": -3.3327,
+          "a_RS": -4.0641,
+          "s1": 0.6236,
+          "c1": 0.9885,
+          "s2": 0.0537,
+          "c2": -0.2261,
+          "x_logT": 0.8612,
+          "x_rt": 0.2273,
+          "x_acum24": -0.419
+        },
+        "escala": 1267.26
+      },
+      "N_2022": {
+        "n": 357,
+        "coef": {
+          "a_PR": -2.6253,
+          "a_SC": -2.6792,
+          "a_RS": -3.4362,
+          "s1": 0.7029,
+          "c1": 0.8405,
+          "s2": 0.0301,
+          "c2": -0.2257,
+          "x_logT": 0.7697,
+          "x_rt": 0.2668,
+          "x_acum24": -0.226
+        },
+        "escala": 1450.74
+      },
+      "N_2023": {
+        "n": 393,
+        "coef": {
+          "a_PR": -2.1149,
+          "a_SC": -1.8568,
+          "a_RS": -2.6441,
+          "s1": 0.8097,
+          "c1": 0.5898,
+          "s2": -0.1076,
+          "c2": -0.2346,
+          "x_logT": 0.6179,
+          "x_rt": 0.6613,
+          "x_acum24": -0.0304
+        },
+        "escala": 3115.72
+      },
+      "N_2024": {
+        "n": 429,
+        "coef": {
+          "a_PR": -2.3835,
+          "a_SC": -1.7188,
+          "a_RS": -2.4508,
+          "s1": 0.9994,
+          "c1": 0.5833,
+          "s2": -0.2632,
+          "c2": -0.3335,
+          "x_logT": 0.6296,
+          "x_rt": 0.5057,
+          "x_acum24": 0.1207
+        },
+        "escala": 3611.95
+      },
+      "N_2025": {
+        "n": 465,
+        "coef": {
+          "a_PR": -2.6511,
+          "a_SC": -2.0529,
+          "a_RS": -2.4473,
+          "s1": 1.0888,
+          "c1": 0.6854,
+          "s2": -0.1173,
+          "c2": -0.36,
+          "x_logT": 0.6753,
+          "x_rt": 0.4787,
+          "x_acum24": 0.071
+        },
+        "escala": 3751.52
+      },
+      "N_2026": {
+        "n": 501,
+        "coef": {
+          "a_PR": -2.9612,
+          "a_SC": -2.3995,
+          "a_RS": -2.7865,
+          "s1": 0.93,
+          "c1": 0.7076,
+          "s2": -0.1656,
+          "c2": -0.402,
+          "x_logT": 0.7306,
+          "x_rt": 0.4966,
+          "x_acum24": 0.0173
+        },
+        "escala": 3988.48
+      }
+    },
+    "dengue_h3": {
+      "N_2018": {
+        "n": 210,
+        "coef": {
+          "a_PR": 1.4178,
+          "a_SC": -0.6569,
+          "a_RS": -1.6194,
+          "s1": 1.1037,
+          "c1": 0.6638,
+          "s2": -0.0539,
+          "c2": -0.3159,
+          "x_logT": 0.35,
+          "x_rt": 0.4012,
+          "x_acum24": -0.8339
+        },
+        "escala": 1046.2
+      },
+      "N_2019": {
+        "n": 246,
+        "coef": {
+          "a_PR": 0.6382,
+          "a_SC": -1.1741,
+          "a_RS": -2.1052,
+          "s1": 1.0603,
+          "c1": 0.6999,
+          "s2": -0.0579,
+          "c2": -0.3321,
+          "x_logT": 0.4107,
+          "x_rt": 0.4754,
+          "x_acum24": -0.7694
+        },
+        "escala": 1227.02
+      },
+      "N_2020": {
+        "n": 282,
+        "coef": {
+          "a_PR": 0.5075,
+          "a_SC": -1.1033,
+          "a_RS": -1.9832,
+          "s1": 1.0609,
+          "c1": 0.6234,
+          "s2": -0.1843,
+          "c2": -0.1896,
+          "x_logT": 0.4282,
+          "x_rt": 0.373,
+          "x_acum24": -0.6518
+        },
+        "escala": 1344.01
+      },
+      "N_2021": {
+        "n": 318,
+        "coef": {
+          "a_PR": -2.2075,
+          "a_SC": -2.7067,
+          "a_RS": -3.5155,
+          "s1": 1.344,
+          "c1": 1.1579,
+          "s2": -0.1272,
+          "c2": -0.2815,
+          "x_logT": 0.8657,
+          "x_rt": -0.3153,
+          "x_acum24": -0.6163
+        },
+        "escala": 2192.47
+      },
+      "N_2022": {
+        "n": 354,
+        "coef": {
+          "a_PR": -1.6662,
+          "a_SC": -1.9683,
+          "a_RS": -2.7689,
+          "s1": 1.3311,
+          "c1": 0.961,
+          "s2": -0.1454,
+          "c2": -0.2758,
+          "x_logT": 0.746,
+          "x_rt": -0.2127,
+          "x_acum24": -0.3183
+        },
+        "escala": 2370.51
+      },
+      "N_2023": {
+        "n": 390,
+        "coef": {
+          "a_PR": -1.1375,
+          "a_SC": -0.8671,
+          "a_RS": -1.4487,
+          "s1": 1.4527,
+          "c1": 0.5711,
+          "s2": -0.2745,
+          "c2": -0.2217,
+          "x_logT": 0.5792,
+          "x_rt": 0.1037,
+          "x_acum24": 0.0042
+        },
+        "escala": 6156.18
+      },
+      "N_2024": {
+        "n": 426,
+        "coef": {
+          "a_PR": -1.6586,
+          "a_SC": -0.8832,
+          "a_RS": -1.5002,
+          "s1": 1.6569,
+          "c1": 0.4844,
+          "s2": -0.4621,
+          "c2": -0.2065,
+          "x_logT": 0.6063,
+          "x_rt": 0.0164,
+          "x_acum24": 0.1572
+        },
+        "escala": 6064.82
+      },
+      "N_2025": {
+        "n": 462,
+        "coef": {
+          "a_PR": -2.5214,
+          "a_SC": -1.724,
+          "a_RS": -1.9115,
+          "s1": 1.9451,
+          "c1": 0.7268,
+          "s2": -0.4169,
+          "c2": -0.3567,
+          "x_logT": 0.7069,
+          "x_rt": 0.0011,
+          "x_acum24": 0.0949
+        },
+        "escala": 6289.51
+      },
+      "N_2026": {
+        "n": 498,
+        "coef": {
+          "a_PR": -2.711,
+          "a_SC": -2.0162,
+          "a_RS": -2.2716,
+          "s1": 1.6776,
+          "c1": 0.7988,
+          "s2": -0.4696,
+          "c2": -0.3664,
+          "x_logT": 0.7671,
+          "x_rt": 0.09,
+          "x_acum24": -0.0094
+        },
+        "escala": 7012.99
+      }
+    },
+    "chikungunya_h1": {
+      "N_2018": null,
+      "N_2019": {
+        "n": 72,
+        "coef": {
+          "a_PR": -2.7783,
+          "a_SC": -2.5751,
+          "a_RS": -3.0058,
+          "s1": 0.2005,
+          "c1": 0.2411,
+          "s2": 0.0098,
+          "c2": 0.0147,
+          "x_logT": 0.3994,
+          "x_rt": 0.2688,
+          "x_acum24": 10.7493
+        },
+        "escala": 5.41
+      },
+      "N_2020": {
+        "n": 108,
+        "coef": {
+          "a_PR": -3.202,
+          "a_SC": -2.9183,
+          "a_RS": -3.5478,
+          "s1": 0.2188,
+          "c1": 0.1709,
+          "s2": -0.0649,
+          "c2": -0.0243,
+          "x_logT": 0.5792,
+          "x_rt": 0.3012,
+          "x_acum24": -2.9383
+        },
+        "escala": 5.4
+      },
+      "N_2021": {
+        "n": 144,
+        "coef": {
+          "a_PR": -3.368,
+          "a_SC": -2.9925,
+          "a_RS": -3.665,
+          "s1": 0.2516,
+          "c1": 0.1607,
+          "s2": -0.036,
+          "c2": -0.0226,
+          "x_logT": 0.6169,
+          "x_rt": 0.2363,
+          "x_acum24": -1.8823
+        },
+        "escala": 6.72
+      },
+      "N_2022": {
+        "n": 180,
+        "coef": {
+          "a_PR": -3.4064,
+          "a_SC": -2.9965,
+          "a_RS": -3.5515,
+          "s1": 0.3096,
+          "c1": 0.1727,
+          "s2": -0.0593,
+          "c2": -0.0898,
+          "x_logT": 0.6506,
+          "x_rt": 0.0437,
+          "x_acum24": -1.5989
+        },
+        "escala": 9.84
+      },
+      "N_2023": {
+        "n": 216,
+        "coef": {
+          "a_PR": -3.4567,
+          "a_SC": -3.0113,
+          "a_RS": -3.4898,
+          "s1": 0.3608,
+          "c1": 0.1857,
+          "s2": -0.0727,
+          "c2": -0.1253,
+          "x_logT": 0.6318,
+          "x_rt": 0.1405,
+          "x_acum24": -0.4171
+        },
+        "escala": 10.17
+      },
+      "N_2024": {
+        "n": 252,
+        "coef": {
+          "a_PR": -4.264,
+          "a_SC": -3.9569,
+          "a_RS": -4.447,
+          "s1": 0.2068,
+          "c1": 0.3337,
+          "s2": -0.0202,
+          "c2": -0.2734,
+          "x_logT": 0.8644,
+          "x_rt": 0.441,
+          "x_acum24": -12.9736
+        },
+        "escala": 14.51
+      },
+      "N_2025": {
+        "n": 288,
+        "coef": {
+          "a_PR": -4.1827,
+          "a_SC": -3.9193,
+          "a_RS": -4.358,
+          "s1": 0.2605,
+          "c1": 0.3818,
+          "s2": -0.0115,
+          "c2": -0.2022,
+          "x_logT": 0.8159,
+          "x_rt": 0.407,
+          "x_acum24": -1.792
+        },
+        "escala": 18.0
+      },
+      "N_2026": {
+        "n": 324,
+        "coef": {
+          "a_PR": -4.1567,
+          "a_SC": -3.8765,
+          "a_RS": -4.2817,
+          "s1": 0.3417,
+          "c1": 0.3967,
+          "s2": 0.0646,
+          "c2": -0.3857,
+          "x_logT": 0.838,
+          "x_rt": 0.1853,
+          "x_acum24": 1.4853
+        },
+        "escala": 30.55
+      }
+    },
+    "chikungunya_h2": {
+      "N_2018": null,
+      "N_2019": null,
+      "N_2020": {
+        "n": 105,
+        "coef": {
+          "a_PR": -1.5276,
+          "a_SC": -1.4162,
+          "a_RS": -2.2849,
+          "s1": 0.4111,
+          "c1": 0.1212,
+          "s2": -0.1213,
+          "c2": -0.0318,
+          "x_logT": 0.2324,
+          "x_rt": 0.0811,
+          "x_acum24": -7.5296
+        },
+        "escala": 6.28
+      },
+      "N_2021": {
+        "n": 141,
+        "coef": {
+          "a_PR": -1.5008,
+          "a_SC": -1.2906,
+          "a_RS": -2.2812,
+          "s1": 0.505,
+          "c1": 0.0966,
+          "s2": -0.0611,
+          "c2": -0.0423,
+          "x_logT": 0.249,
+          "x_rt": -0.0813,
+          "x_acum24": -8.3676
+        },
+        "escala": 8.79
+      },
+      "N_2022": {
+        "n": 177,
+        "coef": {
+          "a_PR": -1.5428,
+          "a_SC": -1.2532,
+          "a_RS": -1.9966,
+          "s1": 0.5989,
+          "c1": 0.0223,
+          "s2": -0.1265,
+          "c2": -0.1013,
+          "x_logT": 0.2053,
+          "x_rt": -0.1146,
+          "x_acum24": -1.6089
+        },
+        "escala": 14.9
+      },
+      "N_2023": {
+        "n": 213,
+        "coef": {
+          "a_PR": -1.8122,
+          "a_SC": -1.4076,
+          "a_RS": -2.0306,
+          "s1": 0.66,
+          "c1": 0.0227,
+          "s2": -0.1689,
+          "c2": -0.1244,
+          "x_logT": 0.2127,
+          "x_rt": 0.0608,
+          "x_acum24": 1.2127
+        },
+        "escala": 16.52
+      },
+      "N_2024": {
+        "n": 249,
+        "coef": {
+          "a_PR": -3.2084,
+          "a_SC": -3.071,
+          "a_RS": -3.7178,
+          "s1": 0.5637,
+          "c1": 0.4054,
+          "s2": -0.2329,
+          "c2": -0.3537,
+          "x_logT": 0.6634,
+          "x_rt": 0.5837,
+          "x_acum24": -28.1039
+        },
+        "escala": 35.84
+      },
+      "N_2025": {
+        "n": 285,
+        "coef": {
+          "a_PR": -3.2594,
+          "a_SC": -3.1689,
+          "a_RS": -3.6538,
+          "s1": 0.6263,
+          "c1": 0.4454,
+          "s2": -0.1842,
+          "c2": -0.3033,
+          "x_logT": 0.5749,
+          "x_rt": 0.6392,
+          "x_acum24": -2.4166
+        },
+        "escala": 39.74
+      },
+      "N_2026": {
+        "n": 321,
+        "coef": {
+          "a_PR": -3.807,
+          "a_SC": -3.5833,
+          "a_RS": -3.9857,
+          "s1": 0.7279,
+          "c1": 0.5447,
+          "s2": -0.173,
+          "c2": -0.4912,
+          "x_logT": 0.6357,
+          "x_rt": 0.7046,
+          "x_acum24": 5.0958
+        },
+        "escala": 51.13
+      }
+    },
+    "chikungunya_h3": {
+      "N_2018": null,
+      "N_2019": null,
+      "N_2020": {
+        "n": 102,
+        "coef": {
+          "a_PR": -1.0471,
+          "a_SC": -0.9872,
+          "a_RS": -1.9453,
+          "s1": 0.4758,
+          "c1": 0.0957,
+          "s2": -0.12,
+          "c2": -0.0136,
+          "x_logT": 0.1057,
+          "x_rt": 0.1898,
+          "x_acum24": -10.0051
+        },
+        "escala": 6.54
+      },
+      "N_2021": {
+        "n": 138,
+        "coef": {
+          "a_PR": -1.0991,
+          "a_SC": -0.9141,
+          "a_RS": -1.9909,
+          "s1": 0.5777,
+          "c1": 0.0637,
+          "s2": -0.0639,
+          "c2": -0.0363,
+          "x_logT": 0.1305,
+          "x_rt": 0.0434,
+          "x_acum24": -9.7463
+        },
+        "escala": 9.19
+      },
+      "N_2022": {
+        "n": 174,
+        "coef": {
+          "a_PR": -0.7282,
+          "a_SC": -0.4635,
+          "a_RS": -1.3058,
+          "s1": 0.6484,
+          "c1": -0.1153,
+          "s2": -0.1265,
+          "c2": -0.0801,
+          "x_logT": -0.0569,
+          "x_rt": 0.0491,
+          "x_acum24": 2.5093
+        },
+        "escala": 14.86
+      },
+      "N_2023": {
+        "n": 210,
+        "coef": {
+          "a_PR": -0.8724,
+          "a_SC": -0.4724,
+          "a_RS": -1.2039,
+          "s1": 0.7166,
+          "c1": -0.1494,
+          "s2": -0.1635,
+          "c2": -0.0946,
+          "x_logT": -0.0623,
+          "x_rt": 0.0766,
+          "x_acum24": 6.9845
+        },
+        "escala": 17.11
+      },
+      "N_2024": {
+        "n": 246,
+        "coef": {
+          "a_PR": -1.8373,
+          "a_SC": -1.8374,
+          "a_RS": -2.7231,
+          "s1": 0.8916,
+          "c1": 0.2538,
+          "s2": -0.3161,
+          "c2": -0.3052,
+          "x_logT": 0.474,
+          "x_rt": 0.2742,
+          "x_acum24": -43.4931
+        },
+        "escala": 57.65
+      },
+      "N_2025": {
+        "n": 282,
+        "coef": {
+          "a_PR": -2.2888,
+          "a_SC": -2.3253,
+          "a_RS": -2.8535,
+          "s1": 0.9616,
+          "c1": 0.3099,
+          "s2": -0.289,
+          "c2": -0.2528,
+          "x_logT": 0.3992,
+          "x_rt": 0.3957,
+          "x_acum24": 0.5717
+        },
+        "escala": 66.5
+      },
+      "N_2026": {
+        "n": 318,
+        "coef": {
+          "a_PR": -3.3748,
+          "a_SC": -3.2291,
+          "a_RS": -3.6244,
+          "s1": 1.223,
+          "c1": 0.5565,
+          "s2": -0.2864,
+          "c2": -0.431,
+          "x_logT": 0.5754,
+          "x_rt": 0.4861,
+          "x_acum24": 8.7946
+        },
+        "escala": 78.16
+      }
+    }
+  }
+}

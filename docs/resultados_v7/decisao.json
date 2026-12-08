@@ -1,0 +1,22 @@
+{
+  "dengue": {
+    "historico_2010": false,
+    "rt": true,
+    "nivel_regional": false,
+    "sorotipo": false,
+    "offset": "persistencia",
+    "ano_min": 2015,
+    "cidade": "F_R",
+    "modelo": "F_R"
+  },
+  "chikungunya": {
+    "historico_2010": false,
+    "rt": true,
+    "nivel_regional": false,
+    "sorotipo": false,
+    "offset": "pop",
+    "ano_min": 2015,
+    "cidade": "F_R",
+    "modelo": "F_R"
+  }
+}

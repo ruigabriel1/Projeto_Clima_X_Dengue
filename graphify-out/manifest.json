@@ -454,5 +454,29 @@
     "seen": 1795915767.721256,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
+  },
+  "docs/resultados_v7/decisao.json": {
+    "mtime": 1796685214.090207,
+    "seen": 1796693913.506266,
+    "ast_hash": "383130684a3c1b153de4eb596525b941",
+    "semantic_hash": ""
+  },
+  "docs/resultados_v7/meta.json": {
+    "mtime": 1796685214.1002069,
+    "seen": 1796693913.506266,
+    "ast_hash": "817cc30a19b178c3808bca7591322fe3",
+    "semantic_hash": ""
+  },
+  "docs/resultados_v7/portao_sorotipo.json": {
+    "mtime": 1796684812.6263375,
+    "seen": 1796693913.506266,
+    "ast_hash": "3bb0808598c6d178a68391dd2473a9b4",
+    "semantic_hash": ""
+  },
+  "docs/resultados_v7/relatorio.md": {
+    "mtime": 1796685214.095207,
+    "seen": 1796693913.506266,
+    "ast_hash": "f00b5eb736ba1d6937802993f85bcc96",
+    "semantic_hash": ""
   }
 }
