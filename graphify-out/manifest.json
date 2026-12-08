@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795915705.7573388,
-    "seen": 1795915767.721256,
-    "ast_hash": "8a50d39c2331545d897e0edfa1437dde",
+    "mtime": 1796752289.181805,
+    "seen": 1796752340.7689838,
+    "ast_hash": "0d8059d80ebb74698d7790b430f3e8ae",
     "semantic_hash": ""
   },
   "docs/PLANO_EXPERIMENTO_FINAL.md": {
@@ -477,6 +477,24 @@
     "mtime": 1796685214.095207,
     "seen": 1796693913.506266,
     "ast_hash": "f00b5eb736ba1d6937802993f85bcc96",
+    "semantic_hash": ""
+  },
+  "deploy/agendador/coleta_mensal.ps1": {
+    "mtime": 1796752202.6772656,
+    "seen": 1796752340.7689838,
+    "ast_hash": "5d6db0f5c165dfa5739bb2315dd7e89f",
+    "semantic_hash": ""
+  },
+  "deploy/agendador/coleta_semanal.ps1": {
+    "mtime": 1796752202.6782653,
+    "seen": 1796752340.7689838,
+    "ast_hash": "b4521f341586bfaa101c2a188c10b3dc",
+    "semantic_hash": ""
+  },
+  "deploy/agendador/registrar_tarefas.ps1": {
+    "mtime": 1796752202.6782653,
+    "seen": 1796752340.7689838,
+    "ast_hash": "500ac0fef7e85f088b14e76e36cb3260",
     "semantic_hash": ""
   }
 }

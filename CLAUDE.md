@@ -30,6 +30,7 @@ Sempre use o Python do venv: `.venv/Scripts/python.exe` (Windows, Python 3.12).
 .venv/Scripts/python.exe main.py experimento-v6 / modelo-v6     # v6 (trava de pré-registro) e modelo do modo sombra
 .venv/Scripts/python.exe main.py experimento-v7 / modelo-v7     # v7 (trava de pré-registro) e modelo do modo sombra
 .venv/Scripts/python.exe main.py atualizar-mensal        # ingestão + monitoramento ao vivo + previsões do mês (v5.1 e sombra v6/v7)
+powershell -ExecutionPolicy Bypass -File deploy/agendador/registrar_tarefas.ps1   # agenda coleta mensal (dia ≥7) e cópia semanal
 .venv/Scripts/python.exe main.py empacotar               # dist/artefatos_v5.1.zip (modelos + banco, SHA-256) para a Release
 docker build -t prodigia . && docker run -p 8000:8000 prodigia   # serviço empacotado (requirements-api.txt, versões fixas)
 .venv/Scripts/python.exe main.py teste-prospectivo --confirmar   # teste ÚNICO jan–ago/2026 (trava)
@@ -69,6 +70,8 @@ src/prediction_service/  predictor (risco; prever_mes: h≤3 modelo, h>3 faixa h
 app/server.py            FastAPI: aplicação (5 abas, app/static/js/app.js) + /api/previsao, /api/ranking, /api/cenario,
                          /api/confiabilidade, /api/historico, /api/municipios, POST /api/predict, /api/modelo/info
 Dockerfile, deploy/hf_space/   imagem do serviço e Space do Hugging Face (baixam artefatos da Release modelo-v5.1)
+deploy/agendador/        tarefas do Windows: coleta mensal + previsões (marca output/logs/coleta_mensal_AAAA-MM.ok,
+                         retoma a rodada mensal-AAAA-MM) e cópia semanal do InfoDengue (snapshot para o nowcast v7)
 tests/                   pytest, só dados sintéticos
 output/                  saídas regeneráveis (gitignored); output/_legado_v2_v4/ guarda sobras das versões antigas,
                          output/registro_inpi/ o pacote do registro de software (não apagar)
