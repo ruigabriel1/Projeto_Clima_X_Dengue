@@ -128,8 +128,11 @@ um oráculo (usa o total real de cada estado), o teto do que um modelo de nível
   ciclos de subida e queda), o Rt estimado pelo InfoDengue e um modelo do **total de cada estado** redistribuído entre
   as cidades. A regra agora exige reduzir o erro **sem** piorar a ordem de risco (ΔAUC ≥ −0,01). O sorotipo
   circulante (SINAN) foi reprovado no portão de cobertura fixado antes: só 55% das janelas de 3 meses tinham
-  exames suficientes. Coleta dos dados de 2010–2014 **concluída** (casos desde 2010, clima desde jul/2009); falta
-  rodar o experimento. Teste em modo sombra em jan–ago/2027.
+  exames suficientes. **Resultado** ([relatório](docs/resultados_v7/relatorio.md)): o **Rt entrou**, nas duas
+  doenças. Na dengue, reduziu o erro em 24%, 13% e 5% a 1, 2 e 3 meses em relação ao modelo sem ele, sem piorar a
+  AUC. O histórico desde 2010 não reduziu o erro com segurança, e o total de cada estado piorou o erro em 8% a 32%
+  a 2–3 meses; os dois ficaram de fora. Mesmo com o Rt, no recorte de 2026 os modelos seguem perdendo para a
+  persistência a 2–3 meses. A v7 emite em modo sombra desde 07/12/2026; teste em jan–ago/2027.
 
 ### El Niño e La Niña: fora da versão atual, exploratório para as próximas
 
@@ -197,7 +200,8 @@ Cobertura: Região Sul (fora dela → 404). Zika recebe uma explicação em vez 
 | **Qualidade** | Checagem de duplicatas, faixas físicas, cobertura e colunas que vazariam o alvo; 2015–2025 conferido contra a fonte (totais idênticos) |
 | **Features** | Lags, médias móveis, incidência acumulada e clima defasado, todos calculados só com informação até t − h |
 | **Monitoramento** | Toda previsão mensal é registrada **antes** de o mês acontecer e comparada com o real quando os dados consolidam; só a primeira emissão conta. Versões candidatas (v6, v7) emitem em modo sombra |
-| **Versões dos dados** | O InfoDengue recalcula o histórico; a cada coleta, as últimas 12 semanas são guardadas como estavam naquela data, para avaliar correções de atraso (nowcast) no futuro |
+| **Agendamento** | Tarefas do Windows rodam a coleta e as previsões uma vez por mês (a partir do dia 7, retomando se o computador desligar no meio) e a cópia semanal do InfoDengue toda segunda |
+| **Versões dos dados** | O InfoDengue recalcula o histórico; toda semana, as últimas 12 semanas são guardadas como estavam naquela data, para avaliar correções de atraso (nowcast) no futuro |
 | **Empacotamento** | Docker com dependências fixas; modelos e snapshot do banco publicados como Release e conferidos por SHA-256 na inicialização |
 | **Testes** | 110 testes com dados sintéticos: idempotência da carga, ausência de vazamento, travas de holdout, API, cenários, artefatos; rodam no GitHub Actions a cada push |
 
@@ -256,6 +260,8 @@ python main.py dlnm                     # efeito do clima
 python main.py experimento-v5           # clima × imunidade acumulada
 python main.py modelo-risco --producao  # modelos de produção v5.1 (todos os meses consolidados)
 python main.py atualizar-mensal         # rotina mensal: dados novos + monitoramento + previsões
+python main.py experimento-v7 && python main.py modelo-v7   # v7: experimento pré-registrado e modelo da sombra
+powershell -ExecutionPolicy Bypass -File deploy/agendador/registrar_tarefas.ps1   # agenda a rotina mensal e a cópia semanal
 python main.py serve                    # aplicação + API em http://localhost:8000
 python main.py empacotar                # zip de modelos + banco para a Release
 python -m src.ml_pipeline.comparacao_algoritmos   # comparação exploratória de algoritmos
@@ -272,6 +278,7 @@ src/prediction_service/  preditor, cenários, monitoramento, rotina mensal, arte
 app/                     FastAPI + aplicação web do Prodigia
 data/                    banco SQLite e malha municipal (fora do git; ver data/README.md)
 deploy/hf_space/         Dockerfile e cartão do Hugging Face Space
+deploy/agendador/        tarefas do Windows: coleta mensal + previsões e cópia semanal do InfoDengue
 docs/                    protocolos, arquitetura de dados, resultados versionados (resultados_*)
 tests/                   pytest, só dados sintéticos
 .github/workflows/       testes a cada push e publicação do site estático
@@ -287,7 +294,9 @@ tests/                   pytest, só dados sintéticos
 - [x] v7 pré-registrada (histórico 2010+, Rt, nível regional); sorotipo reprovado no portão de cobertura
 - [x] Comparação exploratória com 4 outros algoritmos e perfis de temporada por K-Means ([resultados](docs/resultados_comparacao/))
 - [x] v7: coleta de 2010–2014 (casos) e desde jul/2009 (clima)
-- [ ] v7: rodar o experimento e emitir em modo sombra (teste jan–ago/2027)
+- [x] v7: experimento rodado (o Rt entrou) e emitindo em modo sombra desde 07/12/2026
+- [x] Coleta mensal e cópia semanal do InfoDengue agendadas
+- [ ] Avaliação única da v6 e da v7 contra a v5.1, depois que ago/2027 consolidar
 - [ ] Correção de atraso de notificação (nowcasting) com as cópias semanais do InfoDengue
 - [ ] **Exploratório (próximas versões):** El Niño e La Niña no modelo do total por estado, com pré-registro e teste próprio
 - [ ] Artigo científico com os resultados
