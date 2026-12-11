@@ -10,6 +10,15 @@ __pycache__/
 docs/resultados_experimento/
 docs/resultados_v5/
 docs/artigo/
+docs/resultados_comparacao/
+# Planos de versões passadas (o código cita nos comentários; a decisão vigente está nos PROTOCOLO_V*)
+docs/PLANO_*.md
+# Saídas geradas e materiais pessoais (fora do projeto desde 2026-12-11)
+site/
+dist/
+docs/divulgacao/
+docs/GUIA_DO_PROJETO.md
+*.html
 *.db
 *.csv
 *.csv.gz

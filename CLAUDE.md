@@ -73,14 +73,15 @@ Dockerfile, deploy/hf_space/   imagem do serviço e Space do Hugging Face (baixa
 deploy/agendador/        tarefas do Windows: coleta mensal + previsões (marca output/logs/coleta_mensal_AAAA-MM.ok,
                          retoma a rodada mensal-AAAA-MM) e cópia semanal do InfoDengue (snapshot para o nowcast v7)
 tests/                   pytest, só dados sintéticos
-output/                  saídas regeneráveis (gitignored); output/_legado_v2_v4/ guarda sobras das versões antigas,
-                         output/registro_inpi/ o pacote do registro de software (não apagar)
-docs/divulgacao/, docs/artigo/, docs/GUIA_DO_PROJETO.md   materiais locais do usuário, fora do git
+output/                  saídas (gitignored). NÃO apagar: output/monitoramento/ (registro das previsões; é o teste
+                         em sombra), output/models/ (produção e sombra), output/registro_inpi/ (registro de software)
+Materiais do usuário (slides da defesa, currículo, artigo em Word, guia): fora do projeto, em
+                         ..\Prodigia_materiais\ (Documents\Prodigia_materiais); não trazer de volta para cá
 ```
 
 ## Grafo do código (graphify): consulte antes de abrir arquivos
 
-`graphify-out/graph.json` é um grafo de todo o código e dos docs de referência (~560 nós), atualizado
+`graphify-out/graph.json` é um grafo de todo o código e dos docs de referência (~980 nós), atualizado
 automaticamente a cada commit pelo hook `.githooks/pre-commit` (ativar uma vez por clone:
 `git config core.hooksPath .githooks`). Para economizar contexto, **antes de ler arquivos ou fazer
 buscas amplas**, pergunte ao grafo:
@@ -122,5 +123,5 @@ fonte é `docs/PROTOCOLO_V5.md` e `docs/resultados_*`.
 - Caminhos via `src/config.py`. `output/` e `data/processed/` são gitignored; resultados que vão para o
   artigo são copiados para `docs/resultados_*`.
 - Testes novos usam o fixture `mini_panel` (`tests/conftest.py`). Rode `pytest` antes de commitar.
-- Documentos Word do usuário ficam em `docs/artigo/` (fora do git).
+- Documentos Word do usuário ficam em `Documents\Prodigia_materiais\artigo\` (fora do projeto).
 - `graphify-out/` é o grafo de conhecimento do código; atualize com `graphify update .` após mudanças grandes.

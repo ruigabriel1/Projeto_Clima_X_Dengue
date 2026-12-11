@@ -107,12 +107,6 @@
     "ast_hash": "dcb5200bb12e8c331876a8d9dad0bff0",
     "semantic_hash": ""
   },
-  "app/templates/index.html": {
-    "mtime": 1794153388.0602112,
-    "seen": 1794153481.1148624,
-    "ast_hash": "9e1bef38d91f69aea070c92a6c826c4a",
-    "semantic_hash": ""
-  },
   "docs/ARQUITETURA_DE_DADOS.md": {
     "mtime": 1795915687.6306734,
     "seen": 1795915767.721256,
@@ -264,21 +258,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796752289.181805,
-    "seen": 1796752340.7689838,
-    "ast_hash": "0d8059d80ebb74698d7790b430f3e8ae",
-    "semantic_hash": ""
-  },
-  "docs/PLANO_EXPERIMENTO_FINAL.md": {
-    "mtime": 1793805446.4446876,
-    "seen": 1793819820.3750954,
-    "ast_hash": "def391f33c01659a70e014419a7d9b01",
-    "semantic_hash": ""
-  },
-  "docs/PLANO_V5_LIMPEZA_PUBLICAVEL.md": {
-    "mtime": 1793808601.7557597,
-    "seen": 1793819820.3750954,
-    "ast_hash": "1b7f8dd1f1e08082c2e0b2bcd469a3f6",
+    "mtime": 1797011230.4941206,
+    "seen": 1797011293.0404787,
+    "ast_hash": "b6f4fad3b812ce6fb2b0e7fd9ae05b99",
     "semantic_hash": ""
   },
   "docs/PROTOCOLO_V5.md": {
@@ -288,9 +270,9 @@
     "semantic_hash": ""
   },
   ".githooks/pre-commit": {
-    "mtime": 1793820101.373129,
-    "seen": 1793820182.2634587,
-    "ast_hash": "309a690823d7e5cb9d7db565b770e901",
+    "mtime": 1797011192.91282,
+    "seen": 1797011293.0404787,
+    "ast_hash": "a40b8e0f8fa4873115133617ac533b0d",
     "semantic_hash": ""
   },
   "src/ml_pipeline/combinacao.py": {
@@ -435,12 +417,6 @@
     "mtime": 1794072483.6494663,
     "seen": 1794074124.851824,
     "ast_hash": "6cf9ac6bcf68d13e8b5c18971a3690d2",
-    "semantic_hash": ""
-  },
-  "docs/resultados_comparacao/meta.json": {
-    "mtime": 1795384938.5067708,
-    "seen": 1795607232.5655353,
-    "ast_hash": "8df0fcdf0740ae51d717860b7e5bd975",
     "semantic_hash": ""
   },
   "src/ml_pipeline/comparacao_algoritmos.py": {
