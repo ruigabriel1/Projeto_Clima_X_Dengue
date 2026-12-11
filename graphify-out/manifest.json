@@ -472,5 +472,11 @@
     "seen": 1796752340.7689838,
     "ast_hash": "500ac0fef7e85f088b14e76e36cb3260",
     "semantic_hash": ""
+  },
+  "pyrightconfig.json": {
+    "mtime": 1797014496.435332,
+    "seen": 1797014681.4854743,
+    "ast_hash": "26d4c6a3b60edff10e9a23e8a798b652",
+    "semantic_hash": ""
   }
 }
